@@ -21,7 +21,7 @@ MoD = 3.82 #3.77883459  # this is what was used for M/D in uas for the M87 simul
 ra = 12.51373 
 dec = 12.39112 
 flux230 = 0.6     # total flux
-npix = 1024        # number of pixels
+npix = 256        # number of pixels
 amax = 15         # maximum alpha,beta in R
 f0 = 1            # scaling factor for n=0 flux
 f1 = 1            # scaling factor for n=1 flux
@@ -42,9 +42,9 @@ r_o = np.inf           # outer radius
 #bfield = Bfield("simple", Cr=0.87, Cvert=0, Cph=0.5)
 #bfield = Bfield("simple_rm1", Cr=0.87, Cvert=0, Cph=0.5) 
 #bfield = Bfield("const_comoving", Cr=0.5, Cvert=0, Cph=0.87) 
-bfield = Bfield("bz_monopole",C=1)
+#bfield = Bfield("bz_monopole",C=1)
 #bfield = Bfield("bz_guess",C=1)
-#bfield = Bfield("simple", Cr=0, Cvert=1, Cph=0)
+bfield = Bfield("simple", Cr=0, Cvert=1, Cph=0)
 #bfield = Bfield("gen_power", n_I=0, p_val=0)
 
 # velocity model
@@ -59,9 +59,8 @@ velocity = Velocity('general', retrograde=False, fac_subkep=0.7, beta_phi=0.75, 
 #emissivity = Emissivity("ring", r_ring=4, sigma=0.3, emiscut_in=3.5, emiscut_out=4.5)
 #emissivity = Emissivity("ring", r_ring=6, sigma=0.3, emiscut_in=5.5, emiscut_out=6.5)
 #emissivity = Emissivity("glm", sigma=0.5, gamma_off=-1)
-emissivity = Emissivity("bpl", p1=-2.0, p2=-0.5)
-
-#emissivity = Emissivity("thermal", ne0=1.e5, Te0=5.e10, B0=10, alpha_n=0.7, alpha_T=1.0, alpha_B=1.5, bfield_model=True)
+#emissivity = Emissivity("bpl", p1=-2.0, p2=-0.5)
+emissivity = Emissivity("thermal", ne0=1.e5, Te0=5.e10, B0=10, alpha_n=0.7, alpha_T=1.0, alpha_B=1.5, bfield_model=True)
 #emissivity = Emissivity("thermal", ne0=1.e4, Te0=1.e11, B0=10, alpha_n=1.5, alpha_T=0.7, alpha_B=1.5, bfield_model=True)
 
 ################################################################################################################
