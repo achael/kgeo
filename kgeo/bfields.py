@@ -718,7 +718,9 @@ def Bfield_power(a, r, th, p, C=1, usemono=False):
 
 # added new model
 def Bfield_gen_power(a, r, th, n_I, p_val, isAbove):
-
+    if p_val<0:
+        raise Exception("p_val in Bfield_gen_power is restricted to values>0!")
+    
     a2 = a**2
     r2 = r**2
     rp = 1+np.sqrt(1-a2)  # outer horizon
@@ -733,23 +735,24 @@ def Bfield_gen_power(a, r, th, n_I, p_val, isAbove):
     Omega_H = a / (2*rp)
     Omega_F = 0.5*Omega_H # built in assumption -- could change
 
-    # sgn(cospi/2) is positive when above and negative when below)
-    if isAbove:
-        #I_0 = -1*(a*np.pi*sth)/(rp*rp + a2*cth2)
+    # poloidal derivatives
+    dpsidr = (1 - np.abs(cth))*((p_val*(r**(p_val-1)))/(rp**p_val))
+        
+
+    if isAbove: # sgn(cospi/2) is positive when above and negative when below)
         dpsidtheta = sth * ((r/rp)**p_val)
         dpsidtheta_p = sth
     else:
-        #I_0 = (a*np.pi*sth)/(rp*rp + a2*cth2)
         dpsidtheta = -1 * sth * ((r/rp)**p_val)
         dpsidtheta_p = -1*sth
 
-    # Znajek condition
+    # Znajek condition at the horizon
     Sigmap = rp*rp + a2*cth2
     I_0 = 2*np.pi*(Omega_F - Omega_H)*dpsidtheta_p*(2*rp*sth/Sigmap)
     
-    # power law current
+    # power law current off the horizon
+    # TODO: generalize to off-equatorial where the I_0 normalization makes less sense
     I = I_0 * (r/rp)**(-1*n_I)
-    dpsidr = (1 - np.abs(cth))*((p_val*(r**(p_val-1)))/(rp**p_val))
 
     # field components
     Br = dpsidtheta / gdet
@@ -757,7 +760,7 @@ def Bfield_gen_power(a, r, th, n_I, p_val, isAbove):
     Bph = I / (2*np.pi*Delta*sth2)
 
     # TODO allow more general choices of \Omega
-    return (Br, Bth, Bph, 0.5 * Omega_H)
+    return (Br, Bth, Bph, Omega_F)
 
 
 def load_cache_from_file(filename):
