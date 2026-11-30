@@ -640,7 +640,6 @@ def Bfield_BZpara(a, r, th, C=1, shift=0):
 
     check_spin(a)
 
-#    th = np.pi/2. # TODO equatorial plane only
     a2 = a**2
     r2 = r**2
     rp = 1+np.sqrt(1-a2)  # outer horizon
@@ -716,10 +715,11 @@ def Bfield_power(a, r, th, p, C=1, usemono=False):
 
     return (Br, Bth, Bph, OmegaBZ)
 
-# added new model
+# Kayla's general model
 def Bfield_gen_power(a, r, th, n_I, p_val, isAbove):
+    check_spin(a)
     if p_val<0:
-        raise Exception("p_val in Bfield_gen_power is restricted to values>0!")
+        raise ValueError("p_val in Bfield_gen_power is restricted to values>=0!")
     
     a2 = a**2
     r2 = r**2
@@ -733,12 +733,11 @@ def Bfield_gen_power(a, r, th, n_I, p_val, isAbove):
     Sigma = r2 + a2*cth2
     gdet = sth*Sigma
     Omega_H = a / (2*rp)
-    Omega_F = 0.5*Omega_H # built in assumption -- could change
+    Omega_F = 0.5*Omega_H # TODO: built in assumption -- could change
 
     # poloidal derivatives
     dpsidr = (1 - np.abs(cth))*((p_val*(r**(p_val-1)))/(rp**p_val))
-        
-
+    
     if isAbove: # sgn(cospi/2) is positive when above and negative when below)
         dpsidtheta = sth * ((r/rp)**p_val)
         dpsidtheta_p = sth
