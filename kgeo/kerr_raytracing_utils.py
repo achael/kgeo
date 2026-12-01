@@ -751,7 +751,7 @@ def n_equatorial_crossings(a, th_o, alpha, beta, tau):
     else:
         alltau = True
     if not(tau.shape[1]==len(alpha)): #TODO
-        raise Exception("tau has incompatible shape in n_poloidal_orbits!")
+        raise Exception("tau has incompatible shape in n_equatorial_crossings!")
 
     # conserved quantities
     sin_o, cos_o = obs_trig(th_o) # exact at 0, pi/2, pi
@@ -841,7 +841,7 @@ def n_angular_turnings(a, th_o, alpha, beta, tau):
     else:
         alltau = True
     if not(tau.shape[1]==len(alpha)): #TODO
-        raise Exception("tau has incompatible shape in n_poloidal_orbits!")
+        raise Exception("tau has incompatible shape in n_angular_turnings!")
 
     # conserved quantities
     sin_o, cos_o = obs_trig(th_o) # exact at 0, pi/2, pi

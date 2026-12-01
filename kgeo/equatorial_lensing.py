@@ -32,7 +32,7 @@ R0 = np.inf
 NPROC = 10
 
 def nmax_equatorial(a, r_o, th_o, alpha, beta):
-    """Return the maximum number of equatorial crossings"""
+    """Return the maximum number of equatorial crossings minus 1"""
 
     # checks
     check_spin(a)
@@ -163,7 +163,6 @@ def r_equatorial(a, r_o, th_o, mbar, alpha, beta):
         Nmax_reg = np.empty(Imax_reg.shape)
         Ir_reg = np.empty(Imax_reg.shape)
 
-        # TODO: is this right for th_o > pi/2 ???
         # TODO: shouldn't duplicate function in n_equatorial_crossings!
         if th_o == 0.5*np.pi:
             # edge-on: F0 = 0, and the observer's own crossing at tau = 0 is not counted,

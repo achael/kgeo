@@ -58,7 +58,6 @@ elif GSL:
 else:
     raise Exception("no elliptic Pi option chosen!")
 
-#TODO -- errors in phi raytracing with alpha=0, beta!=0.
 def raytrace_ana(a=SPIN,
                  observer_coords = [0,ROUT,INC,0],
                  image_coords = [alpha_default, beta_default],
@@ -73,11 +72,9 @@ def raytrace_ana(a=SPIN,
 
     # checks
     check_spin(a)
-    #if (a<0): print("WARNING a<0! Not fully verified!")
     if not (isinstance(r_o,float) and (r_o>=100)):
         raise Exception("r_o should be a float > 100")
     check_inclination(th_o)
-    #if (th_o>np.pi/2.): print("WARNING th_o>pi/2! Not fully verified!")
 
     if not isinstance(alpha, np.ndarray): alpha = np.array([alpha]).flatten()
     if not isinstance(beta, np.ndarray): beta = np.array([beta]).flatten()
@@ -141,7 +138,6 @@ def raytrace_ana(a=SPIN,
     return geos
 
 
-#TODO -- errors in phi raytracing with alpha=0, beta!=0.
 def coords_at_tau(a, observer_coords, image_coords, tau, do_phi_and_t=True):
     r""" compute coordinates x^\mu at a particular Mino time"""
 
@@ -150,11 +146,9 @@ def coords_at_tau(a, observer_coords, image_coords, tau, do_phi_and_t=True):
 
     # checks
     check_spin(a)
-    #if (a<0): print("WARNING a<0! Not fully verified!")
     if not (isinstance(r_o,float) and (r_o>=100)):
         raise Exception("r_o should be a float > 100")
     check_inclination(th_o)
-    #if (th_o>np.pi/2.): print("WARNING th_o>pi/2! Not fully verified!")
 
     if not isinstance(alpha, np.ndarray): alpha = np.array([alpha]).flatten()
     if not isinstance(beta, np.ndarray): beta = np.array([beta]).flatten()
@@ -162,7 +156,7 @@ def coords_at_tau(a, observer_coords, image_coords, tau, do_phi_and_t=True):
         raise Exception("alpha, beta are different lengths!")
     if len(tau.shape)==1:
         tau = tau.reshape(1,tau.shape[0])
-    if not(tau.shape[1]==len(alpha)): #TODO
+    if not(tau.shape[1]==len(alpha)):
         raise Exception("tau has incompatible shape in coords_at_tau!")
 
     # conserved quantities
@@ -787,7 +781,7 @@ def r_integrate(a,r_o,lam,eta, r1,r2,r3,r4,tausteps,
             dX2dtau = -0.5*np.sqrt(rr31*rr42)
             dsn2dtau = 2*snX2*cnX2*dnX2*dX2dtau
             drsdtau = rr31*rr43*rr41*dsn2dtau / ((rr31 - rr41*snX2**2)**2)
-            drsdtau *= -1 # TODO because we take tau -> -tau we need this sign change
+            drsdtau *= -1 # because we take tau -> -tau going from observer->source we need this sign change
             Rpot_o = (r_o-rr1)*(r_o-rr2)*(r_o-rr3)*(r_o-rr4)
             drsdtau_o = s*np.sqrt(Rpot_o)
             H =  drsdtau / (rs - rr3) - drsdtau_o/(r_o - rr3) #B51
